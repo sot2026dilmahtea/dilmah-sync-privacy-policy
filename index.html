@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy – DilmahSync</title>
+  <meta name="description" content="Privacy Policy for DilmahSync, an internal application by Dilmah (Ceylon Tea Services PLC).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface-hover: #222632;
+      --border: #2a2e3a;
+      --text: #e4e6ed;
+      --text-secondary: #9ca0ad;
+      --accent: #c8a250;
+      --accent-dim: rgba(200, 162, 80, 0.12);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200, 162, 80, 0.25);
+      border-radius: 999px;
+      padding: 8px 20px;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-badge svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .meta span { margin: 0 6px; opacity: 0.4; }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+
+    section:hover { border-color: rgba(200, 162, 80, 0.3); }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-dim);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 20px 0 8px;
+      color: var(--text);
+    }
+
+    p, li {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    p { margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+
+    ul li {
+      padding: 6px 0 6px 22px;
+      position: relative;
+    }
+
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.6;
+    }
+
+    strong { color: var(--text); font-weight: 600; }
+
+    /* Service badges */
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .service-item {
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+
+    .service-item strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    .service-item p {
+      margin: 0;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      opacity: 0.6;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      text-align: left;
+      display: inline-block;
+    }
+
+    .contact-card a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-card a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .wrapper { padding: 28px 16px 60px; }
+      h1 { font-size: 1.6rem; }
+      section { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        DilmahSync
+      </div>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last Updated: February 20, 2026 <span>•</span> Effective: February 20, 2026</p>
+    </header>
+
+    <!-- Overview -->
+    <section>
+      <h2><span class="icon">📋</span> Overview</h2>
+      <p>DilmahSync is an <strong>internal application</strong> developed exclusively for authorized employees and representatives of <strong>Dilmah (Ceylon Tea Services PLC)</strong>. This app is not intended for public use. Access is restricted to personnel within the Dilmah Organization.</p>
+    </section>
+
+    <!-- Information We Collect -->
+    <section>
+      <h2><span class="icon">📊</span> Information We Collect</h2>
+
+      <h3>1. Account Information</h3>
+      <ul>
+        <li>Email address (used for authentication via Supabase Auth)</li>
+        <li>Display name (as configured by organization administrators)</li>
+      </ul>
+
+      <h3>2. Business Card Data</h3>
+      <p>When you scan or manually enter business contact information, we collect:</p>
+      <ul>
+        <li>Contact names, email addresses, phone numbers</li>
+        <li>Job titles, company/organization names</li>
+        <li>Business addresses and websites</li>
+        <li>Scanned business card images</li>
+      </ul>
+
+      <h3>3. Camera and Photo Access</h3>
+      <p>The app requires camera access solely to scan and photograph business cards. Images are used exclusively for OCR (Optical Character Recognition) processing and contact data extraction.</p>
+
+      <h3>4. Device Information</h3>
+      <ul>
+        <li>Device type and operating system version (for crash reporting and compatibility)</li>
+      </ul>
+    </section>
+
+    <!-- How We Use Your Information -->
+    <section>
+      <h2><span class="icon">⚙️</span> How We Use Your Information</h2>
+      <ul>
+        <li><strong>Authentication:</strong> To verify you are an authorized Dilmah Organization member</li>
+        <li><strong>Business Card Processing:</strong> To scan, digitize, and store business contact data collected at trade shows and events</li>
+        <li><strong>Salesforce Synchronization:</strong> To sync captured contact data with the organization's Salesforce CRM system</li>
+        <li><strong>Campaign Management:</strong> To associate contacts with organizational events and campaigns</li>
+      </ul>
+    </section>
+
+    <!-- Data Storage and Security -->
+    <section>
+      <h2><span class="icon">🔒</span> Data Storage &amp; Security</h2>
+      <ul>
+        <li>All data is stored securely on <strong>Supabase</strong> (cloud infrastructure) with Row Level Security (RLS) enabled</li>
+        <li>Business card images are stored in secure cloud storage</li>
+        <li>Data transmission is encrypted using HTTPS/TLS</li>
+        <li>Sensitive credentials (API keys) are stored server-side and are never exposed to client devices</li>
+        <li>Authentication tokens are securely managed and automatically refreshed</li>
+      </ul>
+    </section>
+
+    <!-- Data Sharing -->
+    <section>
+      <h2><span class="icon">🤝</span> Data Sharing</h2>
+      <p>We do <strong>not</strong> sell, trade, or share your personal data or collected business contact data with any third parties outside the Dilmah Organization.</p>
+      <p>Data is shared only with the following services for operational purposes:</p>
+      <div class="service-list">
+        <div class="service-item">
+          <strong>Supabase</strong>
+          <p>Secure database and authentication provider</p>
+        </div>
+        <div class="service-item">
+          <strong>Microsoft Azure (Form Recognizer)</strong>
+          <p>Business card OCR processing — images are processed and not retained beyond the processing session</p>
+        </div>
+        <div class="service-item">
+          <strong>Salesforce</strong>
+          <p>CRM synchronization as configured by the Dilmah Organization</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Retention -->
+    <section>
+      <h2><span class="icon">🗄️</span> Data Retention</h2>
+      <p>Business contact data is retained as long as it is relevant for organizational purposes. Users may request deletion of specific records through the app. Account data is retained for the duration of employment or authorization within the Dilmah Organization.</p>
+    </section>
+
+    <!-- Your Rights -->
+    <section>
+      <h2><span class="icon">✅</span> Your Rights</h2>
+      <p>As an authorized user, you may:</p>
+      <ul>
+        <li>View and edit any contact data you have captured</li>
+        <li>Delete contact records you have created</li>
+        <li>Request account deletion by contacting the organization's IT administrator</li>
+      </ul>
+    </section>
+
+    <!-- Children's Privacy -->
+    <section>
+      <h2><span class="icon">👶</span> Children's Privacy</h2>
+      <p>This app is not intended for use by individuals under the age of 18. We do not knowingly collect data from minors.</p>
+    </section>
+
+    <!-- Changes to This Policy -->
+    <section>
+      <h2><span class="icon">🔄</span> Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. Changes will be communicated to authorized users through internal channels.</p>
+    </section>
+
+    <!-- Contact Us -->
+    <section>
+      <h2><span class="icon">📬</span> Contact Us</h2>
+      <p>For questions or concerns about this Privacy Policy, please contact:</p>
+      <div class="contact-card">
+        <p><strong>Dilmah (Ceylon Tea Services PLC)</strong></p>
+        <p>Email: <a href="mailto:it@dilmahtea.com">it@dilmahtea.com</a></p>
+        <p>Address: 111, Negombo Road, Peliyagoda, Sri Lanka</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>This application is proprietary software intended solely for internal use by the Dilmah Organization.<br>Unauthorized access or use is strictly prohibited.</p>
+      <p style="margin-top: 12px;">© 2026 Dilmah (Ceylon Tea Services PLC). All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
