@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support – DilmahSync</title>
+  <meta name="description" content="Support and help resources for DilmahSync, an internal application by Dilmah (Ceylon Tea Services PLC).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface-hover: #222632;
+      --border: #2a2e3a;
+      --text: #e4e6ed;
+      --text-secondary: #9ca0ad;
+      --accent: #c8a250;
+      --accent-dim: rgba(200, 162, 80, 0.12);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200, 162, 80, 0.25);
+      border-radius: 999px;
+      padding: 8px 20px;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-badge svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+
+    section:hover { border-color: rgba(200, 162, 80, 0.3); }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-dim);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 20px 0 8px;
+      color: var(--text);
+    }
+
+    p, li {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    p { margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+
+    ul li {
+      padding: 6px 0 6px 22px;
+      position: relative;
+    }
+
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.6;
+    }
+
+    strong { color: var(--text); font-weight: 600; }
+
+    /* FAQ Accordion */
+    .faq-item {
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item:hover { border-color: rgba(200, 162, 80, 0.25); }
+    .faq-item:last-child { margin-bottom: 0; }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 16px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-question:hover { color: var(--accent); }
+
+    .faq-chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      color: var(--text-secondary);
+    }
+
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 18px 16px;
+    }
+
+    .faq-answer-inner p {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    /* Contact Methods */
+    .contact-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .contact-method {
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 18px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .contact-method:hover {
+      border-color: rgba(200, 162, 80, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .contact-method .method-icon {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-method strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .contact-method p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    .contact-method a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-method a:hover { text-decoration: underline; }
+
+    /* Steps */
+    .steps {
+      counter-reset: step;
+      margin-top: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-item:last-child { border-bottom: none; }
+
+    .step-number {
+      counter-increment: step;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200, 162, 80, 0.25);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-content p { margin: 0; }
+    .step-content strong { color: var(--text); }
+
+    /* Nav link */
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--accent); }
+
+    .nav-link svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      opacity: 0.6;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .wrapper { padding: 28px 16px 60px; }
+      h1 { font-size: 1.6rem; }
+      section { padding: 22px 18px; }
+      .contact-methods { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Nav -->
+    <a href="index.html" class="nav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      Privacy Policy
+    </a>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        DilmahSync
+      </div>
+      <h1>Support</h1>
+      <p class="subtitle">Get help with DilmahSync. Find answers to common questions or reach out to our support team.</p>
+    </header>
+
+    <!-- Getting Started -->
+    <section>
+      <h2><span class="icon">🚀</span> Getting Started</h2>
+      <p>DilmahSync is an internal tool for Dilmah team members to scan, manage, and sync business contacts. Here's how to get started:</p>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <p><strong>Sign In</strong> — Use your authorized Dilmah email address to log in via Supabase Auth.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <p><strong>Scan Cards</strong> — Use the camera to capture business cards. Our OCR engine will automatically extract contact details.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <p><strong>Review &amp; Edit</strong> — Verify the extracted information and make any necessary corrections before saving.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <p><strong>Sync to Salesforce</strong> — Contacts are automatically synced to the Dilmah Salesforce CRM system.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <h2><span class="icon">❓</span> Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I scan a business card?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Open the app and tap the scan button on the home screen. Position the business card within the camera frame and capture the image. The app will automatically extract the contact details using OCR technology.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can I use the app without internet?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Yes. You can save contacts locally while offline. Once you reconnect to the internet, your changes will automatically sync to the cloud and Salesforce.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I assign a contact to a campaign?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>When adding or editing a contact, select the relevant campaign from the campaign dropdown. Campaigns are managed through your organization's Salesforce system.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What should I do if OCR results are incorrect?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>After scanning, you are presented with a review screen where you can correct any inaccuracies before saving. Ensure the business card is well-lit and the text is clearly visible for best results.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I delete a contact?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Open the contact you wish to remove and tap the delete option. This will remove the contact from the app. Note: if the contact has already been synced to Salesforce, you may need to contact your administrator to remove it from the CRM.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          I can't sign in. What should I do?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Ensure you are using your authorized Dilmah email address. If you continue to experience issues, contact the IT department at <strong>it@dilmahtea.com</strong> to verify your account status and access permissions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Troubleshooting -->
+    <section>
+      <h2><span class="icon">🔧</span> Troubleshooting</h2>
+
+      <h3>Camera Not Working</h3>
+      <ul>
+        <li>Ensure you have granted camera permissions to DilmahSync in your device settings</li>
+        <li>Restart the app and try again</li>
+        <li>Check that no other app is currently using the camera</li>
+      </ul>
+
+      <h3>Sync Issues</h3>
+      <ul>
+        <li>Verify you have a stable internet connection</li>
+        <li>Pull down to refresh on the contacts screen</li>
+        <li>Sign out and sign back in to refresh your authentication token</li>
+      </ul>
+
+      <h3>App Performance</h3>
+      <ul>
+        <li>Ensure you are running the latest version of the app</li>
+        <li>Restart the app if it becomes unresponsive</li>
+        <li>Clear the app cache from your device settings if issues persist</li>
+      </ul>
+    </section>
+
+    <!-- System Requirements -->
+    <section>
+      <h2><span class="icon">📱</span> System Requirements</h2>
+      <ul>
+        <li><strong>iOS:</strong> iOS 14.0 or later</li>
+        <li><strong>Android:</strong> Android 8.0 (API level 26) or later</li>
+        <li><strong>Internet:</strong> Required for initial sign-in and data synchronization (offline mode available for saving contacts)</li>
+        <li><strong>Camera:</strong> Required for business card scanning</li>
+      </ul>
+    </section>
+
+    <!-- Contact Support -->
+    <section>
+      <h2><span class="icon">📬</span> Contact Support</h2>
+      <p>If you can't find the answer you're looking for, reach out to our support team:</p>
+      <div class="contact-methods">
+        <div class="contact-method">
+          <div class="method-icon">✉️</div>
+          <strong>Email</strong>
+          <p><a href="mailto:it@dilmahtea.com">it@dilmahtea.com</a></p>
+        </div>
+        <div class="contact-method">
+          <div class="method-icon">🏢</div>
+          <strong>Office</strong>
+          <p>111, Negombo Road,<br>Peliyagoda, Sri Lanka</p>
+        </div>
+      </div>
+      <p style="margin-top: 16px; font-size: 0.88rem;">Support is available during regular business hours (Monday–Friday, 9:00 AM – 5:30 PM IST).</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p><a href="index.html">Privacy Policy</a></p>
+      <p style="margin-top: 12px;">© 2026 Dilmah (Ceylon Tea Services PLC). All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const answer = item.querySelector('.faq-answer');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-answer').style.maxHeight = '0';
+      });
+
+      // Toggle current
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    }
+  </script>
+</body>
+</html>
